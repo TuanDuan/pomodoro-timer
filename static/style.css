@@ -1,0 +1,194 @@
+/* ================================================================
+   Pomodoro Timer — Styles
+   ================================================================ */
+
+:root {
+    --color-bg: #1a1a2e;
+    --color-surface: #16213e;
+    --color-text: #e0e0e0;
+    --color-focus: #e94560;
+    --color-short-break: #4ecca3;
+    --color-long-break: #4ea8de;
+    --color-idle: #888;
+    --color-paused: #f0a500;
+    --color-dot-empty: #333;
+    --color-dot-filled: #e94560;
+    --ring-circumference: 565.49; /* default; overridden at runtime by JS */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    text-align: center;
+    padding: 2rem;
+}
+
+h1 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 600;
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+}
+
+/* ---- Timer ring ---- */
+
+.timer-ring {
+    position: relative;
+    width: min(280px, 70vw);
+    height: min(280px, 70vw);
+    margin: 0 auto 1.5rem;
+}
+
+.timer-ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg); /* start from top */
+}
+
+.bg-ring {
+    fill: none;
+    stroke: var(--color-surface);
+    stroke-width: 8;
+}
+
+.progress-ring {
+    fill: none;
+    stroke: var(--color-focus);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: var(--ring-circumference);
+    stroke-dashoffset: 0;
+    transition: stroke 0.3s ease;
+}
+
+.timer-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---- State label ---- */
+
+.state-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+    color: var(--color-idle);
+    transition: color 0.3s ease;
+}
+
+.state-label.state-idle        { color: var(--color-idle); }
+.state-label.state-focus        { color: var(--color-focus); }
+.state-label.state-short_break  { color: var(--color-short-break); }
+.state-label.state-long_break   { color: var(--color-long-break); }
+.state-label.state-paused       { color: var(--color-paused); }
+
+/* ---- Session dots ---- */
+
+.session-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-dot-empty);
+    transition: background 0.3s ease;
+}
+
+.dot.filled {
+    background: var(--color-dot-filled);
+}
+
+/* ---- Buttons ---- */
+
+.controls {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s, transform 0.1s;
+    letter-spacing: 0.03em;
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+.btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--color-focus);
+    color: #fff;
+    min-width: 130px;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #d13650;
+}
+
+.btn-secondary {
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #1f3050;
+}
+
+/* ---- Progress ring colour by state ---- */
+
+.progress-ring.state-focus        { stroke: var(--color-focus); }
+.progress-ring.state-short_break  { stroke: var(--color-short-break); }
+.progress-ring.state-long_break   { stroke: var(--color-long-break); }
+.progress-ring.state-paused       { stroke: var(--color-paused); }
+
+/* ---- Responsive ---- */
+
+@media (max-width: 400px) {
+    .controls {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 250px;
+    }
+}

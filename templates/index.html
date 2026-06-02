@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍅 Pomodoro Timer</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🍅 Pomodoro</h1>
+
+        <!-- Circular progress ring -->
+        <div class="timer-ring">
+            <svg viewBox="0 0 200 200">
+                <circle class="bg-ring" cx="100" cy="100" r="90" />
+                <circle class="progress-ring" id="progress-ring" cx="100" cy="100" r="90" />
+            </svg>
+            <div class="timer-text" id="timer-text">25:00</div>
+        </div>
+
+        <!-- State label -->
+        <div class="state-label" id="state-label">READY</div>
+
+        <!-- Session dots -->
+        <div class="session-dots" id="session-dots">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="btn btn-primary" id="btn-primary" disabled>Start</button>
+            <button class="btn btn-secondary" id="btn-reset">Reset</button>
+            <button class="btn btn-secondary" id="btn-skip" disabled>Skip</button>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
